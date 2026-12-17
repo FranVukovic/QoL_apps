@@ -613,7 +613,9 @@ class UinputTyper:
     def _type(self, text):
         ec = self.ec
         for char in text:
-            if char == "\n":
+            if char == " ":
+                self._tap(ec.KEY_SPACE)
+            elif char == "\n":
                 self._tap(ec.KEY_ENTER)
             elif char == "\t":
                 self._tap(ec.KEY_TAB)
