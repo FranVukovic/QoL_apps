@@ -1,0 +1,12 @@
+{
+  ";email": "myemail@example.com",
+  ";gg": "Good game, well played!",
+  ";date": "{date}",
+  ";datehr": "{date:%d.%m.%Y.}",
+  ";sig": [
+    "Best regards,",
+    "Fran",
+    "Sent on {date}"
+  ],
+  ";addr": "Street 1\nCity 10000\nCountry"
+}
