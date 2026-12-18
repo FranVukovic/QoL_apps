@@ -1,0 +1,6 @@
+# Your personal runs, PBs and settings
+data.json
+data.json.tmp
+
+__pycache__/
+*.pyc

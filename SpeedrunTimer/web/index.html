@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speedrun Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <input id="runTitle" class="run-title" value="My Speedrun" spellcheck="false" />
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙ Settings</button>
+    </header>
+
+    <main>
+      <section class="timer-box">
+        <div id="timer" class="timer idle">0.00</div>
+        <div class="sub-timers">
+          <div><span class="label">Segment</span> <span id="segment">0.00</span></div>
+          <div><span class="label">PB</span> <span id="pbTime">—</span></div>
+          <div><span class="label">Sum of Best</span> <span id="sobTime">—</span></div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="startBtn" class="btn primary">Start</button>
+        <button id="pauseBtn" class="btn" disabled>Pause</button>
+        <button id="undoBtn" class="btn" disabled>Undo Split</button>
+        <button id="finishBtn" class="btn" disabled>Finish</button>
+        <button id="resetBtn" class="btn danger">Reset</button>
+      </section>
+      <p class="hotkey-hint" id="hotkeyHint"></p>
+
+      <section class="splits">
+        <div class="splits-head">
+          <h2>Timestamps</h2>
+          <div>
+            <button id="copyBtn" class="btn small">Copy</button>
+            <button id="csvBtn" class="btn small">Export CSV</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Name</th><th>Segment</th><th>Total</th><th>vs PB</th></tr>
+          </thead>
+          <tbody id="splitBody"></tbody>
+        </table>
+        <p id="emptyMsg" class="empty">No timestamps yet. Start the timer and press Split.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings panel -->
+  <aside id="settings" class="settings hidden">
+    <div class="settings-head">
+      <h2>Settings</h2>
+      <button id="closeSettings" class="icon-btn">✕</button>
+    </div>
+
+    <h3>Theme presets</h3>
+    <div id="presets" class="presets"></div>
+
+    <h3>Colors</h3>
+    <div id="colorInputs" class="grid"></div>
+
+    <h3>Timer display</h3>
+    <label class="row">Font
+      <select id="fontSelect">
+        <option value="'Segoe UI', system-ui, sans-serif">System</option>
+        <option value="'Courier New', monospace">Monospace</option>
+        <option value="'Orbitron', 'Arial Black', sans-serif">Bold</option>
+        <option value="Georgia, serif">Serif</option>
+        <option value="'Press Start 2P', 'Lucida Console', monospace">Retro</option>
+      </select>
+    </label>
+    <label class="row">Timer size <input type="range" id="sizeRange" min="40" max="200" step="2" /> <span id="sizeVal"></span></label>
+    <label class="row">Decimals
+      <select id="decimalsSelect">
+        <option value="0">0 (1:23)</option>
+        <option value="1">1 (1:23.4)</option>
+        <option value="2">2 (1:23.45)</option>
+        <option value="3">3 (1:23.456)</option>
+      </select>
+    </label>
+
+    <h3>Hotkeys <small>(click, then press a key)</small></h3>
+    <div id="hotkeyInputs" class="grid"></div>
+
+    <h3>Data</h3>
+    <div class="row-buttons">
+      <button id="clearPbBtn" class="btn small danger">Clear PB &amp; best segments</button>
+      <button id="resetSettingsBtn" class="btn small">Reset settings</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
